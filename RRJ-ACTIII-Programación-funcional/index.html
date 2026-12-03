@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club de Atletismo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Club de Atletismo</h1>
+    
+    <section class="panel-controles">
+        <div class="busqueda">
+            <input type="text" id="input-busqueda" placeholder="Buscar atleta por nombre o especialidad...">
+            <button onclick="filtrar_atletas(atletas)" id="btn-buscar">Filtrar atletas</button>
+        </div>
+        
+        <div class="acciones">
+            <button onclick="mejor_marca(atletas)" id="btn-mayor">Mejor marca personal</button>
+            <button onclick="mostrar_estadisticas(atletas)" id="btn-total">Mostrar estadísticas</button>
+        </div>
+        
+        <div class="acciones">
+            <button onclick="inscribir_atleta(atletas)" id="btn-anadir" class="btn-principal">+ Nueva inscripción</button>
+            <button onclick="mostrar_atletas(atletas)" id="btn-mostrar-todos" class="btn-secundario">Mostrar todos</button>
+            <button onclick="eliminar_duplicados(atletas)" id="btn-duplicados" class="btn-secundario">Eliminar duplicados</button>
+        </div>
+        
+        <div class="acciones">
+            <button onclick="dar_de_baja(atletas)" id="btn-eliminar" class="btn-peligro">Dar de baja</button>
+            <button onclick="borrar_tabla(atletas)" id="btn-vaciar" class="btn-peligro">Vaciar tabla</button>
+        </div>
+
+        <span id="msg-estadisticas"></span>
+    </section>
+
+    <table id="tabla-atletas">
+        <thead>
+            <tr>
+                <th>Dorsal</th>
+                <th onclick="ordenar_por_nombre(atletas)">Nombre</th>
+                <th>Apellidos</th>
+                <th>Categoría</th>
+                <th>Especialidad</th>
+                <th>Edad</th>
+                <th>Marca personal (segundos)</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-atletas">
+            <!-- Los atletas se insertarán dinámicamente aquí -->
+        </tbody>
+        <tfoot>
+            <tr id="atletas-totales">
+                <td id="total" colspan="7"></td>
+            </tr>
+        </tfoot>
+    </table>
+
+</body>
+</html>
